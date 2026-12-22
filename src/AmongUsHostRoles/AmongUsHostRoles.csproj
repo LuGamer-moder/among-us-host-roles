@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AmongUsHostRoles</AssemblyName>
+    <RootNamespace>AmongUsHostRoles</RootNamespace>
+    <Version>0.1.0</Version>
+    <Description>Host-only custom roles for Among Us Steam</Description>
+    <NoWarn>$(NoWarn);MSB3246</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="2025.9.9" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.692" Private="false" ExcludeAssets="runtime;native" />
+  </ItemGroup>
+</Project>
