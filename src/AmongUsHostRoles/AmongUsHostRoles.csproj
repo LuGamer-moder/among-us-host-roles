@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>AmongUsHostRoles</AssemblyName>
     <RootNamespace>AmongUsHostRoles</RootNamespace>
-    <Version>0.4.0</Version>
+    <Version>0.5.0</Version>
     <Description>Host-only custom roles for Among Us Steam</Description>
     <NoWarn>$(NoWarn);MSB3246</NoWarn>
   </PropertyGroup>

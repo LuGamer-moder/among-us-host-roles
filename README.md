@@ -2,11 +2,11 @@
 
 Protótipo de mod host-only para Among Us Steam (PC), feito com BepInEx 6 IL2CPP e C#.
 
-Apenas o host precisa de instalar o mod. Nos clientes oficiais, será mostrado um papel base compatível; o host gere os papéis personalizados e as regras adicionais.
+Apenas o host precisa de instalar o mod. Nos clientes oficiais, as habilidades usam um papel base compatível; o host gere os papéis personalizados e as regras adicionais.
 
 Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **30 papéis**.
 
-No ecrã do host, o nome do papel personalizado aparece abaixo do nome do jogador. Nos clientes oficiais, os nomes permanecem inalterados.
+Os nomes dos papéis personalizados aparecem abaixo dos nomes dos jogadores para todos. Nos clientes oficiais, as habilidades continuam a ser as do papel base.
 
 ## Papéis disponíveis
 
@@ -79,7 +79,7 @@ O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us S
 ## Limitações
 
 - É um protótipo; precisa de testes numa partida real com clientes oficial e modded.
-- Nos clientes sem mod, será mostrado o papel base, não o nome do papel personalizado.
+- Nos clientes sem mod, as habilidades correspondem ao papel base, mas o nome personalizado é visível para todos.
 - Jester e Terrorist registam a vitória e enviam uma mensagem no host, mas o ecrã de vitória personalizado ainda não está implementado.
 - Algumas funções são variantes das capacidades base e não têm mecânicas adicionais.
 - Atualizações do Among Us podem alterar as APIs IL2CPP e exigir atualização das referências.
