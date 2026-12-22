@@ -14,6 +14,7 @@ public static class HostRoleManager
 
     public static void ResetRound()
     {
+        NameService.Reset();
         States.Clear();
         NeutralWinner = null;
     }
@@ -44,6 +45,7 @@ public static class HostRoleManager
         var definition = CustomRoleCatalog.Find(roleId) ?? throw new ArgumentException($"Unknown role {roleId}", nameof(roleId));
         RoleAssignment.Apply(player, definition);
         States[player.PlayerId] = new PlayerRoleState(definition);
+        NameService.ShowRole(player, definition);
     }
 
     public static PlayerRoleState? Get(byte playerId) => States.TryGetValue(playerId, out var state) ? state : null;

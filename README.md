@@ -6,6 +6,8 @@ Apenas o host precisa de instalar o mod. Nos clientes oficiais, será mostrado u
 
 Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **30 papéis**.
 
+No ecrã do host, o nome do papel personalizado aparece abaixo do nome do jogador. Nos clientes oficiais, os nomes permanecem inalterados.
+
 ## Papéis disponíveis
 
 ### Funções base — 13
