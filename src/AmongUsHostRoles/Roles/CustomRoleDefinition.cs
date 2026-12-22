@@ -16,6 +16,13 @@ public enum KillCheckResult
     Misfire
 }
 
+public enum NeutralWinCondition
+{
+    None,
+    Exile,
+    Death
+}
+
 public sealed record CustomRoleDefinition(
     CustomRoleId Id,
     string DisplayName,
@@ -24,7 +31,9 @@ public sealed record CustomRoleDefinition(
     bool DesyncImpostor,
     int ShotLimit,
     bool MisfireKillsSelf,
-    string Description);
+    string Description,
+    int VoteWeight = 1,
+    NeutralWinCondition WinCondition = NeutralWinCondition.None);
 
 public static class RoleRules
 {
@@ -33,7 +42,8 @@ public static class RoleRules
         RoleTeam? killerTeam,
         bool killerIsImpostor,
         bool targetIsImpostor,
-        int shotsRemaining)
+        int shotsRemaining,
+        bool misfireKillsSelf = true)
     {
         if (killerIsDesync)
         {
@@ -42,7 +52,12 @@ public static class RoleRules
                 return KillCheckResult.Deny;
             }
 
-            return targetIsImpostor ? KillCheckResult.Allow : KillCheckResult.Misfire;
+            if (targetIsImpostor)
+            {
+                return KillCheckResult.Allow;
+            }
+
+            return misfireKillsSelf ? KillCheckResult.Misfire : KillCheckResult.Deny;
         }
 
         if (killerTeam.HasValue)

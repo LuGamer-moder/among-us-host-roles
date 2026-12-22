@@ -27,6 +27,13 @@ public sealed class RoleRulesTests
     }
 
     [Fact]
+    public void DesyncKillerWithoutMisfireDeniesCrewmate()
+    {
+        var result = RoleRules.CheckKill(true, RoleTeam.Crewmate, false, false, 3, false);
+        Assert.Equal(KillCheckResult.Deny, result);
+    }
+
+    [Fact]
     public void VanillaImpostorCanKill()
     {
         var result = RoleRules.CheckKill(false, null, true, false, 0);

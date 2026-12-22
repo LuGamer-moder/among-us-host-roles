@@ -2,41 +2,57 @@
 
 Protótipo de mod host-only para Among Us Steam (PC), feito com BepInEx 6 IL2CPP e C#.
 
-Apenas o host precisa de instalar o mod. Os jogadores que não têm o mod/verão um papel base compatível com o cliente oficial; o host gere os papéis personalizados e as regras adicionais.
+Apenas o host precisa de instalar o mod. Nos clientes oficiais, será mostrado um papel base compatível; o host gere os papéis personalizados e as regras adicionais.
+
+Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **30 papéis**.
 
 ## Papéis disponíveis
 
-| Papel | Papel base | Função |
-| --- | --- | --- |
-| Sheriff | Impostor | Tem 3 disparos; errar num crewmate mata o Xerife. |
-| Jester | Crewmate | Regista vitória no host se for expulso. |
-| Mayor | Crewmate | O voto conta como dois no cálculo do host. |
-| Engineer | Engineer | Repara dispositivos. |
-| Guardian | Guardian Angel | Protege um jogador. |
-| Detective | Detective | Investiga jogadores e locais. |
-| Tracker | Tracker | Rastreia jogadores. |
-| Phantom | Phantom | Fica invisível. |
-| Viper | Viper | Envenena alvos. |
-| Scientist | Scientist | Usa o sensor de vida. |
-| Shapeshifter | Shapeshifter | Muda de aparência. |
-| Noisemaker | Noisemaker | Cria ruído. |
+### Funções base — 13
 
-O Xerife usa desync de papel: o jogador vê o papel Impostor para ter o botão de abate, enquanto o host e os outros clientes veem uma base de crew. As tentativas de abate são validadas pelo host.
+- Crewmate, Impostor, Scientist, Engineer, Guardian Angel, Shapeshifter, Noisemaker, Phantom, Tracker, Detective, Viper, Judge e Spirit Guide.
+
+### Papéis de abate — 5
+
+- **Sheriff:** 3 disparos; errar num crewmate mata o Xerife.
+- **Deputy:** 2 disparos; errar num crewmate mata o Deputy.
+- **Vigilante:** 1 disparo e não pode abater crewmates.
+- **Marksman:** 5 disparos e só abate impostores.
+- **Sharpshooter:** 2 disparos de precisão e só abate impostores.
+
+Estes papéis usam desync de papel: o jogador vê o papel Impostor para ter o botão de abate, enquanto o host e os outros clientes veem uma base de crew. As tentativas de abate são validadas pelo host.
+
+### Peso de voto — 3
+
+- **Mayor:** voto vale 2.
+- **Senator:** voto vale 2.
+- **President:** voto vale 3.
+
+### Neutral — 2
+
+- **Jester:** regista vitória no host se for expulso.
+- **Terrorist:** regista vitória no host se morrer.
+
+### Variantes — 7
+
+- Miner, Camouflage, Escapee, Ninja e Cleaner usam a capacidade base de Shapeshifter.
+- Gangster e Serial Killer usam a função base de Impostor.
 
 ## Comandos do host
 
 Use o chat do host:
 
-- `/roles` — lista os papéis disponíveis.
+- `/roles` — lista os 30 papéis disponíveis.
 - `/setrole <jogador|id> <papel>` — atribui um papel no lobby ou durante a partida.
 - `/myrole` — mostra o papel personalizado do host.
 - `/help` — mostra os comandos.
 
-Exemplo:
+Exemplos:
 
 ```text
 /setrole 2 sheriff
 /setrole Ana jester
+/setrole 4 president
 ```
 
 ## Build
@@ -49,7 +65,7 @@ dotnet build src/AmongUsHostRoles/AmongUsHostRoles.csproj -c Release
 dotnet test tests/AmongUsHostRoles.Tests/AmongUsHostRoles.Tests.csproj -c Release
 ```
 
-O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us Steam 2025.9.9 com BepInEx `6.0.0-be.692`.
+O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us Steam `2026.9.29` com BepInEx `6.0.0-be.735`.
 
 ## Instalação
 
@@ -61,8 +77,9 @@ O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us S
 ## Limitações
 
 - É um protótipo; precisa de testes numa partida real com clientes oficial e modded.
-- Clientes sem mod veem o papel base, não o nome do papel personalizado.
-- O Jester regista a vitória e envia uma mensagem no host, mas o ecrã de vitória personalizado ainda não está implementado.
+- Nos clientes sem mod, será mostrado o papel base, não o nome do papel personalizado.
+- Jester e Terrorist registam a vitória e enviam uma mensagem no host, mas o ecrã de vitória personalizado ainda não está implementado.
+- Algumas funções são variantes das capacidades base e não têm mecânicas adicionais.
 - Atualizações do Among Us podem alterar as APIs IL2CPP e exigir atualização das referências.
 
 Este projeto não é afiliado nem endossado pela Innersloth.

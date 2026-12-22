@@ -7,7 +7,7 @@ public static class HostRoleManager
     private static readonly Dictionary<byte, PlayerRoleState> States = new();
     private static readonly Dictionary<byte, CustomRoleId> Pending = new();
 
-    public static bool JesterWon { get; private set; }
+    public static CustomRoleId? NeutralWinner { get; private set; }
     public static IReadOnlyDictionary<byte, PlayerRoleState> Current => States;
 
     public static IEnumerable<PlayerControl> AllPlayers() => PlayerControl.AllPlayerControls.ToArray();
@@ -15,7 +15,7 @@ public static class HostRoleManager
     public static void ResetRound()
     {
         States.Clear();
-        JesterWon = false;
+        NeutralWinner = null;
     }
 
     public static void SetPending(byte playerId, CustomRoleId roleId) => Pending[playerId] = roleId;
@@ -75,7 +75,8 @@ public static class HostRoleManager
             definition?.Team,
             IsImpostor(killer),
             IsImpostor(target),
-            state?.ShotsRemaining ?? 0);
+            state?.ShotsRemaining ?? 0,
+            definition?.MisfireKillsSelf == true);
 
         if (result == KillCheckResult.Allow && definition?.DesyncImpostor == true && state != null)
         {
@@ -95,5 +96,5 @@ public static class HostRoleManager
         return AllPlayers().FirstOrDefault(player => string.Equals(player.Data.PlayerName, query, StringComparison.OrdinalIgnoreCase));
     }
 
-    public static void MarkJesterWon() => JesterWon = true;
+    public static void MarkNeutralWin(CustomRoleId roleId) => NeutralWinner = roleId;
 }

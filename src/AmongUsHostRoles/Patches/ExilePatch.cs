@@ -15,12 +15,18 @@ internal static class ExilePatch
         }
 
         var exiled = __instance.initData?.networkedPlayer;
-        if (exiled == null || HostRoleManager.GetDefinition(exiled.PlayerId)?.Id != CustomRoleId.Jester)
+        if (exiled == null)
         {
             return;
         }
 
-        HostRoleManager.MarkJesterWon();
-        ChatService.Send("Jester foi expulso e venceu a ronda!");
+        var definition = HostRoleManager.GetDefinition(exiled.PlayerId);
+        if (definition == null || definition.WinCondition is not (NeutralWinCondition.Exile or NeutralWinCondition.Death))
+        {
+            return;
+        }
+
+        HostRoleManager.MarkNeutralWin(definition.Id);
+        ChatService.Send($"{definition.DisplayName} venceu a ronda!");
     }
 }
