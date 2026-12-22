@@ -18,7 +18,9 @@ public static class RoleCatalog
         new RoleDefinition("phantom", "Phantom", RoleTypes.Phantom, "Função base de fantasma."),
         new RoleDefinition("tracker", "Tracker", RoleTypes.Tracker, "Função base de rastreador."),
         new RoleDefinition("detective", "Detective", RoleTypes.Detective, "Função base de detetive."),
-        new RoleDefinition("viper", "Viper", RoleTypes.Viper, "Função base de víbora.")
+        new RoleDefinition("viper", "Viper", RoleTypes.Viper, "Função base de víbora."),
+        new RoleDefinition("judge", "Judge", RoleTypes.Judge, "Função base de juiz."),
+        new RoleDefinition("spirit-guide", "Spirit Guide", RoleTypes.SpiritGuide, "Função base de guia espiritual.")
     };
 
     public static RoleDefinition? Find(string id) =>

@@ -1,0 +1,36 @@
+namespace AmongUsHostRoles.Roles;
+
+public enum CustomRoleId
+{
+    None,
+    Crewmate,
+    Impostor,
+    Scientist,
+    Engineer,
+    GuardianAngel,
+    Shapeshifter,
+    Noisemaker,
+    Phantom,
+    Tracker,
+    Detective,
+    Viper,
+    Judge,
+    SpiritGuide,
+    Sheriff,
+    Deputy,
+    Vigilante,
+    Marksman,
+    Sharpshooter,
+    Mayor,
+    Senator,
+    President,
+    Jester,
+    Terrorist,
+    Miner,
+    Camouflage,
+    Escapee,
+    Ninja,
+    Cleaner,
+    Gangster,
+    SerialKiller
+}
