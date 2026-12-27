@@ -4,6 +4,7 @@ public enum CustomRoleId
 {
     None,
     Snitch,
+    Sus,
     Doctor,
     Guardian,
     Detective,
