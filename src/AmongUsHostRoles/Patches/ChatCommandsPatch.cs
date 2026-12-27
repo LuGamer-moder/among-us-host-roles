@@ -34,11 +34,23 @@ internal static class ChatCommandsPatch
             case "/setrole":
                 SetRole(args);
                 return false;
+            case "/protect":
+                Protect(args, CustomRoleId.Doctor, "/protect <doctor> <jogador>");
+                return false;
+            case "/guard":
+                Protect(args, CustomRoleId.Guardian, "/guard <guardian> <jogador>");
+                return false;
+            case "/investigate":
+                Investigate(args);
+                return false;
+            case "/settarget":
+                SetTarget(args);
+                return false;
             case "/myrole":
                 ShowMyRole();
                 return false;
             case "/help":
-                ChatService.Send("Comandos: /roles, /setrole <jogador|id> <papel>, /myrole");
+                ChatService.Send("Comandos: /roles, /setrole, /protect, /guard, /investigate, /settarget, /myrole");
                 return false;
             default:
                 return true;
@@ -78,6 +90,85 @@ internal static class ChatCommandsPatch
         }
 
         ChatService.Send($"{player.Data.PlayerName} será {definition.DisplayName}.");
+    }
+
+    private static void Protect(string[] args, CustomRoleId roleId, string usage)
+    {
+        if (args.Length < 3)
+        {
+            ChatService.Send($"Uso: {usage}");
+            return;
+        }
+
+        var protector = FindByRole(args[1], roleId);
+        var target = HostRoleManager.FindPlayer(string.Join(' ', args.Skip(2)));
+        if (protector == null || target == null)
+        {
+            ChatService.Send("Protector ou jogador não encontrado.");
+            return;
+        }
+
+        if (!RoleAbilityService.TryProtect(protector, target))
+        {
+            ChatService.Send("Não foi possível proteger: usos esgotados ou alvo inválido.");
+            return;
+        }
+
+        ChatService.Send($"{protector.Data.PlayerName} protegiu {target.Data.PlayerName}.");
+    }
+
+    private static void Investigate(string[] args)
+    {
+        if (args.Length < 3)
+        {
+            ChatService.Send("Uso: /investigate <detective> <jogador>");
+            return;
+        }
+
+        var detective = FindByRole(args[1], CustomRoleId.Detective);
+        var target = HostRoleManager.FindPlayer(string.Join(' ', args.Skip(2)));
+        if (detective == null || target == null)
+        {
+            ChatService.Send("Detective ou jogador não encontrado.");
+            return;
+        }
+
+        var state = HostRoleManager.Get(detective.PlayerId);
+        if (state == null || state.AbilityUsesRemaining <= 0)
+        {
+            ChatService.Send("Detective sem usos disponíveis.");
+            return;
+        }
+
+        state.AbilityUsesRemaining--;
+        var result = HostRoleManager.IsImpostor(target) ? "impostor" : "crewmate";
+        ChatService.Send($"Detective {detective.Data.PlayerName} investigou {target.Data.PlayerName}: {result}.");
+    }
+
+    private static void SetTarget(string[] args)
+    {
+        if (args.Length < 3)
+        {
+            ChatService.Send("Uso: /settarget <executioner> <alvo>");
+            return;
+        }
+
+        var executioner = FindByRole(args[1], CustomRoleId.Executioner);
+        var target = HostRoleManager.FindPlayer(string.Join(' ', args.Skip(2)));
+        if (executioner == null || target == null)
+        {
+            ChatService.Send("Executioner ou alvo não encontrado.");
+            return;
+        }
+
+        RoleAbilityService.SetExecutionerTarget(executioner, target);
+        ChatService.Send($"{executioner.Data.PlayerName} tem agora como alvo {target.Data.PlayerName}.");
+    }
+
+    private static PlayerControl? FindByRole(string query, CustomRoleId roleId)
+    {
+        var player = HostRoleManager.FindPlayer(query);
+        return player != null && HostRoleManager.GetDefinition(player.PlayerId)?.Id == roleId ? player : null;
     }
 
     private static void ShowMyRole()

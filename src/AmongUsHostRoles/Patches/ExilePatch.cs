@@ -20,13 +20,13 @@ internal static class ExilePatch
             return;
         }
 
-        var definition = HostRoleManager.GetDefinition(exiled.PlayerId);
-        if (definition == null || definition.WinCondition is not (NeutralWinCondition.Exile or NeutralWinCondition.Death))
+        if (RoleAbilityService.IsExecutionerTarget(exiled.PlayerId))
         {
+            HostRoleManager.MarkNeutralWin(CustomRoleId.Executioner);
+            ChatService.Send("Executioner venceu a ronda porque o alvo foi expulso.");
             return;
         }
 
-        HostRoleManager.MarkNeutralWin(definition.Id);
-        ChatService.Send($"{definition.DisplayName} venceu a ronda!");
+        RoleAbilityService.CheckArsonistWin();
     }
 }

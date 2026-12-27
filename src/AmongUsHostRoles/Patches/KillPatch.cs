@@ -14,6 +14,13 @@ internal static class KillPatch
             return true;
         }
 
+        if (RoleAbilityService.TryConsumeProtection(target))
+        {
+            __instance.RpcMurderPlayer(target, false);
+            ChatService.Send($"A proteção de {target.Data.PlayerName} bloqueou um abate.");
+            return false;
+        }
+
         var definition = HostRoleManager.GetDefinition(__instance.PlayerId);
         if (definition == null || !definition.DesyncImpostor)
         {

@@ -19,7 +19,7 @@ public static class NameService
 
     private static readonly Dictionary<byte, NameState> States = new();
 
-    public static void ShowRole(PlayerControl player, CustomRoleDefinition definition)
+    public static void ShowRole(PlayerControl player, CustomRoleDefinition definition, bool revealToAll = false)
     {
         if (!HostContext.IsHost || player == null || player.Data == null)
         {
@@ -32,7 +32,7 @@ public static class NameService
             States[player.PlayerId] = state;
         }
 
-        BroadcastName(player, $"{state.OriginalName}\n{definition.DisplayName}");
+        SetName(player, $"{state.OriginalName}\n{definition.DisplayName}", revealToAll);
     }
 
     public static void Reset()
@@ -43,7 +43,7 @@ public static class NameService
             {
                 if (state.Player != null && state.Player.Data != null)
                 {
-                    BroadcastName(state.Player, state.OriginalName);
+                    SetName(state.Player, state.OriginalName, true);
                 }
             }
         }
@@ -51,9 +51,10 @@ public static class NameService
         States.Clear();
     }
 
-    private static void BroadcastName(PlayerControl player, string name)
+    private static void SetName(PlayerControl player, string name, bool toAll)
     {
-        var writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, (byte)RpcCalls.SetName, SendOption.Reliable, -1);
+        var targetClientId = toAll ? -1 : AmongUsClient.Instance.ClientId;
+        var writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, (byte)RpcCalls.SetName, SendOption.Reliable, targetClientId);
         writer.Write(player.Data.NetId);
         writer.Write(name);
         writer.Write(false);

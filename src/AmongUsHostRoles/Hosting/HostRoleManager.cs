@@ -15,6 +15,8 @@ public static class HostRoleManager
     public static void ResetRound()
     {
         NameService.Reset();
+        SnitchService.Reset();
+        RoleAbilityService.Reset();
         States.Clear();
         NeutralWinner = null;
     }

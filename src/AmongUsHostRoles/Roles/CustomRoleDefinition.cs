@@ -33,7 +33,8 @@ public sealed record CustomRoleDefinition(
     bool MisfireKillsSelf,
     string Description,
     int VoteWeight = 1,
-    NeutralWinCondition WinCondition = NeutralWinCondition.None);
+    NeutralWinCondition WinCondition = NeutralWinCondition.None,
+    int AbilityUses = 0);
 
 public static class RoleRules
 {
