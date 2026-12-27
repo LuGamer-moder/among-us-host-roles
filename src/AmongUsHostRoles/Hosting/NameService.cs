@@ -46,6 +46,31 @@ public static class NameService
         }
     }
 
+    public static void ShowRoleTo(PlayerControl player, CustomRoleDefinition definition, PlayerControl[] recipients)
+    {
+        if (!HostContext.IsHost || player == null || player.Data == null)
+        {
+            return;
+        }
+
+        if (!States.TryGetValue(player.PlayerId, out var state))
+        {
+            state = new NameState(player, player.Data.PlayerName);
+            States[player.PlayerId] = state;
+        }
+
+        var label = $"{state.OriginalName}\n{definition.DisplayName}";
+        foreach (var recipient in recipients)
+        {
+            if (recipient == null || recipient.Data == null)
+            {
+                continue;
+            }
+
+            SetName(player, label, recipient.Data.ClientId);
+        }
+    }
+
     public static void Reset()
     {
         if (HostContext.IsHost)

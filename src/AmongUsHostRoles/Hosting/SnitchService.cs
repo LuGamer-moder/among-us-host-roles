@@ -10,7 +10,7 @@ public static class SnitchService
 
     public static void Check(PlayerControl player)
     {
-        if (!HostContext.IsHost || player == null || player.Data == null || Revealed.Contains(player.PlayerId))
+        if (!HostContext.IsHost || player == null || player.Data == null || player.Data.IsDead || Revealed.Contains(player.PlayerId))
         {
             return;
         }
@@ -22,15 +22,19 @@ public static class SnitchService
         }
 
         Revealed.Add(player.PlayerId);
+        var crew = HostRoleManager.AllPlayers()
+            .Where(candidate => !candidate.Data.IsDead && HostRoleManager.GetDefinition(candidate.PlayerId)?.Team != RoleTeam.Impostor)
+            .ToArray();
+
         foreach (var candidate in HostRoleManager.AllPlayers())
         {
             var candidateDefinition = HostRoleManager.GetDefinition(candidate.PlayerId);
-            if (candidateDefinition?.Team == RoleTeam.Impostor)
+            if (candidateDefinition?.Team == RoleTeam.Impostor && !candidate.Data.IsDead)
             {
-                NameService.ShowRole(candidate, candidateDefinition, true);
+                NameService.ShowRoleTo(candidate, candidateDefinition, crew);
             }
         }
 
-        ChatService.Send($"{player.Data.PlayerName} completou as tarefas e revelou os impostores.");
+        ChatService.Send($"{player.Data.PlayerName} completou as tarefas e revelou impostores à tripulação.");
     }
 }
