@@ -34,6 +34,24 @@ public sealed class RoleRulesTests
     }
 
     [Fact]
+    public void DisconnectedPlayerIsNotActive()
+    {
+        Assert.False(RoleRules.IsActivePlayer(false, true));
+    }
+
+    [Fact]
+    public void DeadPlayerIsNotActive()
+    {
+        Assert.False(RoleRules.IsActivePlayer(true, false));
+    }
+
+    [Fact]
+    public void ConnectedAlivePlayerIsActive()
+    {
+        Assert.True(RoleRules.IsActivePlayer(false, false));
+    }
+
+    [Fact]
     public void VanillaImpostorCanKill()
     {
         var result = RoleRules.CheckKill(false, null, true, false, 0);

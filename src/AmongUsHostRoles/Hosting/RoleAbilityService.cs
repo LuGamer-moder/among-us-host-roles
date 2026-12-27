@@ -165,7 +165,7 @@ public static class RoleAbilityService
 
         if (definition.Id == CustomRoleId.Arsonist)
         {
-            var alive = HostRoleManager.AllPlayers().Count(player => !player.Data.IsDead);
+            var alive = HostRoleManager.AllPlayers().Count(player => RoleRules.IsActivePlayer(player.Data.IsDead, player.Data.Disconnected));
             CustomRoleSync.SendResult(actor, $"Jogadores vivos: {alive}.");
         }
     }
@@ -177,7 +177,7 @@ public static class RoleAbilityService
             return;
         }
 
-        var alive = HostRoleManager.AllPlayers().Where(player => !player.Data.IsDead).ToArray();
+        var alive = HostRoleManager.AllPlayers().Where(player => RoleRules.IsActivePlayer(player.Data.IsDead, player.Data.Disconnected)).ToArray();
         if (alive.Length == 1 && HostRoleManager.GetDefinition(alive[0].PlayerId)?.Id == CustomRoleId.Arsonist)
         {
             HostRoleManager.MarkNeutralWin(CustomRoleId.Arsonist);
