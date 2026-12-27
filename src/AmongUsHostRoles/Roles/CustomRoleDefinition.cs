@@ -38,6 +38,8 @@ public sealed record CustomRoleDefinition(
 
 public static class RoleRules
 {
+    public static bool IsActivePlayer(bool isDead, bool disconnected) => !isDead && !disconnected;
+
     public static KillCheckResult CheckKill(
         bool killerIsDesync,
         RoleTeam? killerTeam,
