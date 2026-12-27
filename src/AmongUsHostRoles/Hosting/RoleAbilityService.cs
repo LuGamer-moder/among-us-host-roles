@@ -99,6 +99,77 @@ public static class RoleAbilityService
         }
     }
 
+    public static void HandleButton(PlayerControl actor, PlayerControl target)
+    {
+        if (actor == null || target == null || actor.Data == null || target.Data == null)
+        {
+            return;
+        }
+
+        var definition = HostRoleManager.GetDefinition(actor.PlayerId);
+        if (definition == null)
+        {
+            return;
+        }
+
+        if (definition.Id is CustomRoleId.Doctor or CustomRoleId.Guardian)
+        {
+            if (TryProtect(actor, target))
+            {
+                CustomRoleSync.SendResult(actor, $"{definition.DisplayName} protegiu {target.Data.PlayerName}.");
+            }
+            else
+            {
+                CustomRoleSync.SendResult(actor, "Sem usos disponíveis.");
+            }
+
+            return;
+        }
+
+        if (definition.Id == CustomRoleId.Detective)
+        {
+            var state = HostRoleManager.Get(actor.PlayerId);
+            if (state == null || state.AbilityUsesRemaining <= 0)
+            {
+                CustomRoleSync.SendResult(actor, "Detective sem usos disponíveis.");
+                return;
+            }
+
+            state.AbilityUsesRemaining--;
+            var result = HostRoleManager.IsImpostor(target) ? "impostor" : "crewmate";
+            CustomRoleSync.SendResult(actor, $"Investigaste {target.Data.PlayerName}: {result}.");
+            return;
+        }
+
+        if (definition.Id == CustomRoleId.Snitch)
+        {
+            if (actor.AllTasksCompleted())
+            {
+                SnitchService.Check(actor);
+                CustomRoleSync.SendResult(actor, "Impostores revelados.");
+            }
+            else
+            {
+                CustomRoleSync.SendResult(actor, "Ainda não completaste todas as tarefas.");
+            }
+
+            return;
+        }
+
+        if (definition.Id == CustomRoleId.Executioner)
+        {
+            SetExecutionerTarget(actor, target);
+            CustomRoleSync.SendResult(actor, $"Alvo definido: {target.Data.PlayerName}.");
+            return;
+        }
+
+        if (definition.Id == CustomRoleId.Arsonist)
+        {
+            var alive = HostRoleManager.AllPlayers().Count(player => !player.Data.IsDead);
+            CustomRoleSync.SendResult(actor, $"Jogadores vivos: {alive}.");
+        }
+    }
+
     public static void CheckArsonistWin()
     {
         if (HostRoleManager.NeutralWinner.HasValue)

@@ -10,18 +10,18 @@ Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade b
 
 ## Papéis disponíveis
 
-- **Snitch:** ao completar todas as tarefas, revela impostores para todos.
-- **Doctor:** usa `/protect <doctor> <jogador>` para proteger de um abate; tem 3 usos.
-- **Guardian:** usa `/guard <guardian> <jogador>` para proteger até ao fim da ronda; tem 1 uso.
-- **Detective:** usa `/investigate <detective> <jogador>` para revelar se é impostor ao host; tem 3 usos.
+- **Snitch:** botão ou conclusão das tarefas revela impostores para todos.
+- **Doctor:** botão protege o jogador mais próximo de um abate; 3 usos.
+- **Guardian:** botão protege o jogador mais próximo até ao fim da ronda; 1 uso.
+- **Detective:** botão investiga o jogador mais próximo; 3 usos.
 - **Witness:** o host vê quem abateu cada jogador.
-- **Executioner:** usa `/settarget <executioner> <alvo>`; ganha se o alvo for expulso.
-- **Arsonist:** ganha se for o último jogador vivo.
+- **Executioner:** botão define o jogador mais próximo como alvo; ganha se o alvo for expulso.
+- **Arsonist:** botão mostra jogadores vivos; ganha se for o último vivo.
 - **Witch:** tem 2 disparos e pode abater crewmates sem morrer; usa desync de papel.
 
 ## Comandos do host
 
-Use o chat do host:
+Os botões são a forma principal; os comandos abaixo ficam como alternativa no host:
 
 - `/roles` — lista os 8 papéis.
 - `/setrole <jogador|id> <papel>` — atribui um papel no lobby ou durante a partida.

@@ -27,7 +27,7 @@ public static class CustomRoleSync
         AmongUsClient.Instance.FinishRpcImmediately(writer);
     }
 
-    public static void Receive(PlayerControl player, MessageReader reader)
+    public static void ReceiveRole(PlayerControl player, MessageReader reader)
     {
         if (player == null || player != PlayerControl.LocalPlayer)
         {
@@ -37,4 +37,36 @@ public static class CustomRoleSync
         var roleId = (CustomRoleId)reader.ReadByte();
         Local = CustomRoleCatalog.Find(roleId);
     }
+
+    public static void SendAbilityToHost(PlayerControl target)
+    {
+        if (target == null || PlayerControl.LocalPlayer == null)
+        {
+            return;
+        }
+
+        var writer = AmongUsClient.Instance.StartRpcImmediately(PlayerControl.LocalPlayer.NetId, CustomRpcIds.UseAbility, SendOption.Reliable, AmongUsClient.Instance.HostId);
+        writer.Write(target.PlayerId);
+        AmongUsClient.Instance.FinishRpcImmediately(writer);
+    }
+
+    public static void SendResult(PlayerControl player, string message)
+    {
+        if (player == null || player.Data == null)
+        {
+            return;
+        }
+
+        if (player.PlayerId == PlayerControl.LocalPlayer.PlayerId)
+        {
+            ChatService.Send(message);
+            return;
+        }
+
+        var writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, CustomRpcIds.AbilityResult, SendOption.Reliable, player.Data.ClientId);
+        writer.Write(message);
+        AmongUsClient.Instance.FinishRpcImmediately(writer);
+    }
+
+    public static void ReceiveResult(MessageReader reader) => ChatService.Send(reader.ReadString());
 }
