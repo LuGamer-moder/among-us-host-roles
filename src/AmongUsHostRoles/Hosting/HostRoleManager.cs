@@ -80,7 +80,8 @@ public static class HostRoleManager
             IsImpostor(killer),
             IsImpostor(target),
             state?.ShotsRemaining ?? 0,
-            definition?.MisfireKillsSelf == true);
+            definition?.MisfireKillsSelf == true,
+            definition?.CanKillCrewmates == true);
 
         if (result == KillCheckResult.Allow && definition?.DesyncImpostor == true && state != null)
         {

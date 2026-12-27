@@ -13,7 +13,7 @@ public static class CustomRoleCatalog
         new CustomRoleDefinition(CustomRoleId.Witness, "Witness", RoleTypes.Tracker, RoleTeam.Crewmate, false, 0, false, "O host vê quem abateu cada jogador."),
         new CustomRoleDefinition(CustomRoleId.Executioner, "Executioner", RoleTypes.Crewmate, RoleTeam.Neutral, false, 0, false, "Botão define o jogador mais próximo como alvo; ganha se o alvo for expulso."),
         new CustomRoleDefinition(CustomRoleId.Arsonist, "Arsonist", RoleTypes.Crewmate, RoleTeam.Neutral, false, 0, false, "Botão mostra jogadores vivos; ganha se for o último vivo."),
-        new CustomRoleDefinition(CustomRoleId.Witch, "Witch", RoleTypes.Impostor, RoleTeam.Crewmate, true, 2, false, "Tem 2 disparos e pode abater crewmates sem morrer.")
+        new CustomRoleDefinition(CustomRoleId.Witch, "Witch", RoleTypes.Impostor, RoleTeam.Crewmate, true, 2, false, "Tem 2 disparos e pode abater crewmates sem morrer.", CanKillCrewmates: true)
     };
 
     public static CustomRoleDefinition? Find(CustomRoleId id) => Roles.FirstOrDefault(role => role.Id == id);

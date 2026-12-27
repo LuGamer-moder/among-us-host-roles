@@ -34,7 +34,8 @@ public sealed record CustomRoleDefinition(
     string Description,
     int VoteWeight = 1,
     NeutralWinCondition WinCondition = NeutralWinCondition.None,
-    int AbilityUses = 0);
+    int AbilityUses = 0,
+    bool CanKillCrewmates = false);
 
 public static class RoleRules
 {
@@ -44,7 +45,8 @@ public static class RoleRules
         bool killerIsImpostor,
         bool targetIsImpostor,
         int shotsRemaining,
-        bool misfireKillsSelf = true)
+        bool misfireKillsSelf = true,
+        bool canKillCrewmates = false)
     {
         if (killerIsDesync)
         {
@@ -53,7 +55,7 @@ public static class RoleRules
                 return KillCheckResult.Deny;
             }
 
-            if (targetIsImpostor)
+            if (targetIsImpostor || canKillCrewmates)
             {
                 return KillCheckResult.Allow;
             }
