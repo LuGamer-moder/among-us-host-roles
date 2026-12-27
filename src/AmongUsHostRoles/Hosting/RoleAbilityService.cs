@@ -143,14 +143,31 @@ public static class RoleAbilityService
 
         if (definition.Id == CustomRoleId.Snitch)
         {
+            var tasks = actor.myTasks;
+            if (tasks == null)
+            {
+                CustomRoleSync.SendResult(actor, "Sem tarefas atribuídas.");
+                return;
+            }
+
+            var completed = 0;
+            foreach (var task in tasks)
+            {
+                if (task.IsComplete)
+                {
+                    completed++;
+                }
+            }
+
+            var total = tasks.Count;
             if (actor.AllTasksCompleted())
             {
                 SnitchService.Check(actor);
-                CustomRoleSync.SendResult(actor, "Impostores revelados.");
+                CustomRoleSync.SendResult(actor, $"Impostores revelados. Tarefas: {completed}/{total}.");
             }
             else
             {
-                CustomRoleSync.SendResult(actor, "Ainda não completaste todas as tarefas.");
+                CustomRoleSync.SendResult(actor, $"Tarefas: {completed}/{total}.");
             }
 
             return;

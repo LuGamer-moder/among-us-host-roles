@@ -10,7 +10,7 @@ Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade b
 
 ## Papéis disponíveis
 
-- **Snitch:** botão ou conclusão das tarefas revela impostores para todos.
+- **Snitch:** o botão mostra o progresso das tarefas; ao completar tudo, revela impostores para todos.
 - **Doctor:** botão protege o jogador mais próximo de um abate; 3 usos.
 - **Guardian:** botão protege o jogador mais próximo até ao fim da ronda; 1 uso.
 - **Detective:** botão investiga o jogador mais próximo; 3 usos.
