@@ -15,26 +15,19 @@ public static class RoleAssignment
 
         if (definition.DesyncImpostor)
         {
-            ApplyDesync(player, definition.BaseRole, RoleTypes.Crewmate);
+            ApplyDesync(player, definition.BaseRole, RoleTypes.Crewmate, RoleTypes.Scientist);
             return;
         }
 
-        RoleManager.Instance.SetRole(player, definition.BaseRole);
-        player.RpcSetRole(definition.BaseRole, true);
+        ApplyDesync(player, definition.BaseRole, RoleTypes.Crewmate, RoleTypes.Crewmate);
     }
 
-    private static void ApplyDesync(PlayerControl player, RoleTypes playerRole, RoleTypes hostRole)
+    private static void ApplyDesync(PlayerControl player, RoleTypes playerRole, RoleTypes hostRole, RoleTypes otherRole)
     {
         var hostId = PlayerControl.LocalPlayer.PlayerId;
         foreach (var seer in HostRoleManager.AllPlayers())
         {
-            if (seer.PlayerId == hostId)
-            {
-                player.StartCoroutine(player.CoSetRole(hostRole, false));
-                continue;
-            }
-
-            var roleForSeer = seer.PlayerId == player.PlayerId ? playerRole : RoleTypes.Scientist;
+            var roleForSeer = seer.PlayerId == hostId ? hostRole : seer.PlayerId == player.PlayerId ? playerRole : otherRole;
             RpcSetRoleDesync(player, roleForSeer, seer.Data.ClientId);
         }
     }

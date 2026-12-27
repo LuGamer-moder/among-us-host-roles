@@ -32,7 +32,18 @@ public static class NameService
             States[player.PlayerId] = state;
         }
 
-        SetName(player, $"{state.OriginalName}\n{definition.DisplayName}", revealToAll);
+        var label = $"{state.OriginalName}\n{definition.DisplayName}";
+        if (revealToAll)
+        {
+            SetName(player, label, -1);
+            return;
+        }
+
+        SetName(player, label, AmongUsClient.Instance.ClientId);
+        if (player.Data.ClientId != AmongUsClient.Instance.ClientId)
+        {
+            SetName(player, label, player.Data.ClientId);
+        }
     }
 
     public static void Reset()
@@ -43,7 +54,7 @@ public static class NameService
             {
                 if (state.Player != null && state.Player.Data != null)
                 {
-                    SetName(state.Player, state.OriginalName, true);
+                    SetName(state.Player, state.OriginalName, -1);
                 }
             }
         }
@@ -51,9 +62,8 @@ public static class NameService
         States.Clear();
     }
 
-    private static void SetName(PlayerControl player, string name, bool toAll)
+    private static void SetName(PlayerControl player, string name, int targetClientId)
     {
-        var targetClientId = toAll ? -1 : AmongUsClient.Instance.ClientId;
         var writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, (byte)RpcCalls.SetName, SendOption.Reliable, targetClientId);
         writer.Write(player.Data.NetId);
         writer.Write(name);

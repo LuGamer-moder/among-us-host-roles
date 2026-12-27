@@ -6,7 +6,7 @@ Apenas o host precisa de instalar o mod. Nos clientes oficiais, as habilidades u
 
 Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **8 papéis novos e únicos**.
 
-Os nomes dos papéis ficam visíveis apenas no host por defeito. O **Snitch**, ao completar todas as tarefas, revela os impostores para todos os jogadores.
+Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade base correspondente no próprio cliente, sem instalar o mod. Somente o jogador e o host veem o nome personalizado; os demais veem apenas quando o Snitch revela impostores.
 
 ## Papéis disponíveis
 
@@ -64,7 +64,8 @@ O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us S
 ## Limitações
 
 - É um protótipo; precisa de testes numa partida real com clientes oficial e modded.
-- Nos clientes sem mod, as habilidades correspondem ao papel base; os nomes personalizados ficam privados até o Snitch revelar impostores.
+- Nos clientes sem mod, cada jogador recebe a habilidade base do próprio papel; as mecânicas personalizadas continuam a ser geridas pelo host.
+- Clientes sem mod não podem receber botões totalmente novos; recebem o nome e a habilidade base atribuídos.
 - Executioner e Arsonist registam a vitória e enviam uma mensagem no host, mas o ecrã de vitória personalizado ainda não está implementado.
 - Atualizações do Among Us podem alterar as APIs IL2CPP e exigir atualização das referências.
 
