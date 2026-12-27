@@ -7,7 +7,7 @@ namespace AmongUsHostRoles.Patches;
 [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CalculateVotes))]
 internal static class MeetingPatch
 {
-    private static void Postfix(MeetingHud __instance, ref Dictionary<byte, int> __result)
+    private static void Postfix(MeetingHud __instance, ref Il2CppSystem.Collections.Generic.Dictionary<byte, int> __result)
     {
         if (!HostContext.IsHost || __result == null || __instance.playerStates == null)
         {
