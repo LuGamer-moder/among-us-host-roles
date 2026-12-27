@@ -14,6 +14,11 @@ internal static class MeetingPatch
             return;
         }
 
+        if (DraftMode.IsOn)
+        {
+            return;
+        }
+
         foreach (var area in __instance.playerStates)
         {
             if (area == null || !area.DidVote)

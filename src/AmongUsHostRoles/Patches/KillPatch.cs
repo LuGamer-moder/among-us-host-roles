@@ -14,6 +14,12 @@ internal static class KillPatch
             return true;
         }
 
+        if (DraftMode.IsOn)
+        {
+            DraftMode.Log($"Abate de {__instance.Data.PlayerName} para {target.Data.PlayerName}");
+            return false;
+        }
+
         if (RoleAbilityService.TryConsumeProtection(target))
         {
             __instance.RpcMurderPlayer(target, false);

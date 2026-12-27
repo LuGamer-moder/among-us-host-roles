@@ -112,6 +112,12 @@ public static class RoleAbilityService
             return;
         }
 
+        if (DraftMode.IsOn)
+        {
+            DraftMode.Log($"Ação de {definition.DisplayName} por {actor.Data.PlayerName}");
+            return;
+        }
+
         if (definition.Id is CustomRoleId.Doctor or CustomRoleId.Guardian)
         {
             if (TryProtect(actor, target))

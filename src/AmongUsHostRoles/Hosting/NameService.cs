@@ -26,6 +26,12 @@ public static class NameService
             return;
         }
 
+        if (DraftMode.IsOn)
+        {
+            DraftMode.Log($"Etiqueta de {definition.DisplayName}");
+            return;
+        }
+
         if (!States.TryGetValue(player.PlayerId, out var state))
         {
             state = new NameState(player, player.Data.PlayerName);

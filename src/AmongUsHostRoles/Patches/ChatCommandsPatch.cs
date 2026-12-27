@@ -26,7 +26,33 @@ internal static class ChatCommandsPatch
         }
 
         var args = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        switch (args[0].ToLowerInvariant())
+        var command = args[0].ToLowerInvariant();
+        if (command == "/draft")
+        {
+            if (args.Length > 1 && args[1].Equals("on", StringComparison.OrdinalIgnoreCase))
+            {
+                DraftMode.Set(true);
+            }
+            else if (args.Length > 1 && args[1].Equals("off", StringComparison.OrdinalIgnoreCase))
+            {
+                DraftMode.Set(false);
+            }
+            else
+            {
+                DraftMode.Toggle();
+            }
+
+            ChatService.Send(DraftMode.IsOn ? "Modo draft ativado." : "Modo draft desativado.");
+            return false;
+        }
+
+        if (DraftMode.IsOn && command is "/setrole" or "/protect" or "/guard" or "/investigate" or "/settarget")
+        {
+            ChatService.Send("Modo draft: comando não executará. Usa `/draft off` para sair.");
+            return false;
+        }
+
+        switch (command)
         {
             case "/roles":
                 ChatService.Send("Papéis:\n" + string.Join("\n", CustomRoleCatalog.Roles.Select(role => $"{role.Id}: {role.DisplayName} ({role.BaseRole})")));
@@ -50,7 +76,7 @@ internal static class ChatCommandsPatch
                 ShowMyRole();
                 return false;
             case "/help":
-                ChatService.Send("Comandos: /roles, /setrole, /protect, /guard, /investigate, /settarget, /myrole");
+                ChatService.Send("Comandos: /roles, /setrole, /protect, /guard, /investigate, /settarget, /myrole, /draft");
                 return false;
             default:
                 return true;

@@ -45,6 +45,12 @@ public static class HostRoleManager
     public static void Assign(PlayerControl player, CustomRoleId roleId)
     {
         var definition = CustomRoleCatalog.Find(roleId) ?? throw new ArgumentException($"Unknown role {roleId}", nameof(roleId));
+        if (DraftMode.IsOn)
+        {
+            DraftMode.Log($"Atribuição de {definition.DisplayName} a {player.Data.PlayerName}");
+            return;
+        }
+
         RoleAssignment.Apply(player, definition);
         States[player.PlayerId] = new PlayerRoleState(definition);
         NameService.ShowRole(player, definition);

@@ -42,6 +42,12 @@ Exemplos:
 /settarget 4 2
 ```
 
+## Modo de draft
+
+- `/draft on` ativa o modo de draft; `/draft off` desativa; `/draft` alterna.
+- Em draft, atribuições, abates, habilidades, votos e vitórias são apenas registadas no log e não executam.
+- `/roles`, `/help` e `/myrole` continuam disponíveis como leitura.
+
 ## Build
 
 Requisitos: .NET SDK 6 ou superior.

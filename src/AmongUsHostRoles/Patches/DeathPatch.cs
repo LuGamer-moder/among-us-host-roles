@@ -14,6 +14,11 @@ internal static class DeathPatch
             return;
         }
 
+        if (DraftMode.IsOn)
+        {
+            return;
+        }
+
         RoleAbilityService.WitnessKill(__instance, target);
         RoleAbilityService.CheckArsonistWin();
     }
