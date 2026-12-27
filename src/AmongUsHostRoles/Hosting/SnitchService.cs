@@ -10,6 +10,12 @@ public static class SnitchService
 
     public static void Check(PlayerControl player)
     {
+        if (DraftMode.IsOn)
+        {
+            DraftMode.Log("Verificação do Snitch");
+            return;
+        }
+
         if (!HostContext.IsHost || player == null || player.Data == null || Revealed.Contains(player.PlayerId))
         {
             return;

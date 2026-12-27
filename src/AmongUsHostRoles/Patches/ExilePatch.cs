@@ -14,6 +14,11 @@ internal static class ExilePatch
             return;
         }
 
+        if (DraftMode.IsOn)
+        {
+            return;
+        }
+
         var exiled = __instance.initData?.networkedPlayer;
         if (exiled == null)
         {
