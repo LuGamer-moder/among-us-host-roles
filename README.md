@@ -4,13 +4,14 @@ Protótipo de mod host-only para Among Us Steam (PC), feito com BepInEx 6 IL2CPP
 
 Para usar os botões custom, todos os jogadores precisam do mod. Sem mod, o jogador recebe apenas a habilidade base; o host continua a gerir as regras.
 
-Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **8 papéis novos e únicos**.
+Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **9 papéis novos e únicos**.
 
 Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade base correspondente no próprio cliente. O botão de habilidade mostra o nome do papel e usa a habilidade base atribuído. Somente o jogador e o host veem o nome personalizado; os demais veem apenas quando o Snitch revela impostores.
 
 ## Papéis disponíveis
 
 - **Snitch:** botão ou conclusão das tarefas revela impostores para todos.
+- **Sus:** o botão marca o jogador mais próximo como “sus” ou “limpo”; 2 usos.
 - **Doctor:** botão protege o jogador mais próximo de um abate; 3 usos.
 - **Guardian:** botão protege o jogador mais próximo até ao fim da ronda; 1 uso.
 - **Detective:** botão investiga o jogador mais próximo; 3 usos.
@@ -23,7 +24,7 @@ Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade b
 
 Os botões são a forma principal; os comandos abaixo ficam como alternativa no host:
 
-- `/roles` — lista os 8 papéis.
+- `/roles` — lista os 9 papéis.
 - `/setrole <jogador|id> <papel>` — atribui um papel no lobby ou durante a partida.
 - `/protect <doctor> <jogador>` — Doctor protege de um abate.
 - `/guard <guardian> <jogador>` — Guardian protege até ao fim da ronda.

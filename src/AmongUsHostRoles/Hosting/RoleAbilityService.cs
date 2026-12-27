@@ -126,18 +126,20 @@ public static class RoleAbilityService
             return;
         }
 
-        if (definition.Id == CustomRoleId.Detective)
+        if (definition.Id is CustomRoleId.Detective or CustomRoleId.Sus)
         {
             var state = HostRoleManager.Get(actor.PlayerId);
             if (state == null || state.AbilityUsesRemaining <= 0)
             {
-                CustomRoleSync.SendResult(actor, "Detective sem usos disponíveis.");
+                CustomRoleSync.SendResult(actor, $"{definition.DisplayName} sem usos disponíveis.");
                 return;
             }
 
             state.AbilityUsesRemaining--;
-            var result = HostRoleManager.IsImpostor(target) ? "impostor" : "crewmate";
-            CustomRoleSync.SendResult(actor, $"Investigaste {target.Data.PlayerName}: {result}.");
+            var isSus = definition.Id == CustomRoleId.Sus;
+            var result = HostRoleManager.IsImpostor(target) ? (isSus ? "sus" : "impostor") : (isSus ? "limpo" : "crewmate");
+            var action = isSus ? "marcou" : "investigou";
+            CustomRoleSync.SendResult(actor, $"{definition.DisplayName} {action} {target.Data.PlayerName}: {result}.");
             return;
         }
 

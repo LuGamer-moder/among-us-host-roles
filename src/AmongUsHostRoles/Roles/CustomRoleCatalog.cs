@@ -7,6 +7,7 @@ public static class CustomRoleCatalog
     public static IReadOnlyList<CustomRoleDefinition> Roles { get; } = new[]
     {
         new CustomRoleDefinition(CustomRoleId.Snitch, "Snitch", RoleTypes.Detective, RoleTeam.Crewmate, false, 0, false, "Botão ou conclusão das tarefas revela impostores para todos."),
+        new CustomRoleDefinition(CustomRoleId.Sus, "Sus", RoleTypes.Detective, RoleTeam.Crewmate, false, 0, false, "Botão marca o jogador mais próximo como “sus” ou “limpo”; 2 usos.", AbilityUses: 2),
         new CustomRoleDefinition(CustomRoleId.Doctor, "Doctor", RoleTypes.GuardianAngel, RoleTeam.Crewmate, false, 0, false, "Botão protege o jogador mais próximo de um abate; 3 usos.", AbilityUses: 3),
         new CustomRoleDefinition(CustomRoleId.Guardian, "Guardian", RoleTypes.GuardianAngel, RoleTeam.Crewmate, false, 0, false, "Botão protege o jogador mais próximo até ao fim da ronda; 1 uso.", AbilityUses: 1),
         new CustomRoleDefinition(CustomRoleId.Detective, "Detective", RoleTypes.Detective, RoleTeam.Crewmate, false, 0, false, "Botão investiga o jogador mais próximo; 3 usos.", AbilityUses: 3),
