@@ -16,10 +16,12 @@ public static class RoleAssignment
         if (definition.DesyncImpostor)
         {
             ApplyDesync(player, definition.BaseRole, RoleTypes.Crewmate, RoleTypes.Scientist);
+            CustomRoleSync.SendToOwner(player, definition);
             return;
         }
 
         ApplyDesync(player, definition.BaseRole, RoleTypes.Crewmate, RoleTypes.Crewmate);
+        CustomRoleSync.SendToOwner(player, definition);
     }
 
     private static void ApplyDesync(PlayerControl player, RoleTypes playerRole, RoleTypes hostRole, RoleTypes otherRole)

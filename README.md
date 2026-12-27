@@ -2,11 +2,11 @@
 
 Protótipo de mod host-only para Among Us Steam (PC), feito com BepInEx 6 IL2CPP e C#.
 
-Apenas o host precisa de instalar o mod. Nos clientes oficiais, as habilidades usam um papel base compatível; o host gere os papéis personalizados e as regras adicionais.
+Para usar os botões custom, todos os jogadores precisam do mod. Sem mod, o jogador recebe apenas a habilidade base; o host continua a gerir as regras.
 
 Esta versão alvo é o Among Us Steam `2026.9.29` e inclui **8 papéis novos e únicos**.
 
-Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade base correspondente no próprio cliente, sem instalar o mod. Somente o jogador e o host veem o nome personalizado; os demais veem apenas quando o Snitch revela impostores.
+Cada jogador recebe o próprio papel e vê o nome personalizado e a habilidade base correspondente no próprio cliente. O botão de habilidade mostra o nome do papel e usa a habilidade base atribuído. Somente o jogador e o host veem o nome personalizado; os demais veem apenas quando o Snitch revela impostores.
 
 ## Papéis disponíveis
 
@@ -56,7 +56,7 @@ O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us S
 
 ## Instalação
 
-1. Instala o BepInEx 6 IL2CPP no Among Us Steam.
+1. Instala o BepInEx 6 IL2CPP e o mod em todos os jogadores para usar os botões custom.
 2. Executa o jogo uma vez para gerar `BepInEx/interop`.
 3. Copia `src/AmongUsHostRoles/bin/Release/net6.0/AmongUsHostRoles.dll` para `BepInEx/plugins`.
 4. Entra numa partida como host e usa `/roles`.
@@ -65,7 +65,7 @@ O feed BepInEx está configurado em `NuGet.Config`. A versão alvo é Among Us S
 
 - É um protótipo; precisa de testes numa partida real com clientes oficial e modded.
 - Nos clientes sem mod, cada jogador recebe a habilidade base do próprio papel; as mecânicas personalizadas continuam a ser geridas pelo host.
-- Clientes sem mod não podem receber botões totalmente novos; recebem o nome e a habilidade base atribuídos.
+- Clientes sem mod não recebem botões custom; vêem apenas a habilidade base.
 - Executioner e Arsonist registam a vitória e enviam uma mensagem no host, mas o ecrã de vitória personalizado ainda não está implementado.
 - Atualizações do Among Us podem alterar as APIs IL2CPP e exigir atualização das referências.
 

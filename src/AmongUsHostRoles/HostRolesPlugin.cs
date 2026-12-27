@@ -11,7 +11,7 @@ public sealed class HostRolesPlugin : BasePlugin
 {
     public const string PluginGuid = "com.lugamer.among-us-host-roles";
     public const string PluginName = "Among Us Host Roles";
-    public const string PluginVersion = "0.7.0";
+    public const string PluginVersion = "0.8.0";
 
     public static ManualLogSource Logger { get; private set; } = null!;
     public Harmony Harmony { get; } = new(PluginGuid);
